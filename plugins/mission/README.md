@@ -1,6 +1,6 @@
 # Mission — Claude Code Plugin
 
-Mission is the Trust Graduation gate for agentic work. Claude prepares real work. Mission decides what Claude is allowed to do by action class, evidence, approval, and receipt.
+Mission is the Trust Graduation gate for agentic work. Claude prepares real work. Mission decides what Claude is allowed to do by action class, evidence, approval, and receipt. This plugin targets Mission Pro/Team and Mission Gate; Mission Lite is deliberately local-only and does not expose consequential tools.
 
 This plugin gives Claude Code a today/week/month execution surface backed by the Mission MCP server.
 
@@ -74,3 +74,5 @@ Nothing external happens without approval. Mission does not execute — it gates
 - Mission for Claude: https://claude.gomission.io/
 - MCP package: https://www.npmjs.com/package/@gomission/mcp
 - Trust Graduation: https://trustgraduation.org/
+- Mission Gate 0.2 profile: https://trustgraduation.org/profiles/mission-gate/0.2/
+- Mission Lite: https://gomission.app/
