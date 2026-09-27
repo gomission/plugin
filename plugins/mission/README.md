@@ -11,7 +11,7 @@ This plugin gives Claude Code a today/week/month execution surface backed by the
 /plugin install mission@gomission
 ```
 
-The plugin wires `gomission` to a local Mission MCP server via `npx -y @gomission/mcp serve`. That's the default because it works out of the box — no auth handshake required.
+The plugin wires `gomission` to a local Mission MCP server via `npx -y @gomission/mcp@0.2.3 serve`. The exact version is pinned so a future npm release is not silently selected. This local stdio connection does not perform a hosted sign-in. Review package updates before changing the pin.
 
 Commands are **surface-agnostic** — they try the structured Mission tool first (`mission_today`, `mission_open_loops`, etc.) and fall back to `mission_ask` (natural-language proxy to the local Mission web instance) when the structured tool isn't exposed. Local serve exposes only `mission_ask` + the four gate tools; the hosted remote endpoint exposes the full structured surface. Either works.
 
@@ -29,7 +29,16 @@ This uses `@gomission/mcp install-claude --wrap` to intercept those MCPs at your
 
 **Optional: use the hosted remote MCP**
 
-The hosted MCP at `https://gomission.io/mcp/` requires OAuth with dynamic client registration, which Claude Code does not currently support. Claude Desktop can use it via the CLI's OAuth flow. If you want the remote surface in Claude Code, you'll need a bearer token — see `npx -y @gomission/mcp install-claude --remote --token <bearer>`.
+The legacy `https://gomission.io/mcp/` endpoint is retired. The separate legacy `https://claude.gomission.io/mcp/` endpoint is also retired. Do not use either as a fallback or paste bearer tokens into chat. The package's default remote URL is legacy; remote setup remains unavailable until an operator supplies a reviewed, active endpoint and its supported sign-in flow. This plugin's default remains local stdio.
+
+## Optional daily log
+
+The Stop hook is off unless you explicitly set one of these environment variables for the session:
+
+- `MISSION_DAILY_LOG=/absolute/path/to/daily-log.md` selects that existing file.
+- `MISSION_WORKSPACE=/absolute/path/to/workspace` selects the existing `trackers/daily-log.md` inside that workspace.
+
+`MISSION_DAILY_LOG` takes precedence. A missing, relative, unwritable or symlinked log is ignored; an invalid explicit file never falls back to another workspace. The workspace tracker directory must remain inside the selected workspace. The hook creates no files or directories and never searches home-directory projects. It appends only the local date/time and a “session closed” marker, not conversation content.
 
 ## Commands
 
@@ -76,3 +85,7 @@ Nothing external happens without approval. Mission does not execute — it gates
 - Trust Graduation: https://trustgraduation.org/
 - Mission Gate 0.2 profile: https://trustgraduation.org/profiles/mission-gate/0.2/
 - Mission Lite: https://gomission.app/
+
+## Chat availability
+
+MCP 0.2.3 keeps advisory holds and receipt tools available. Local chat forwarding is disabled pending a supported workspace-scoped desktop authentication handoff. Status probing requires an explicit absolute `MISSION_WORKSPACE` and explicit loopback `MISSION_LOCAL_URL` or `MISSION_LOCAL_PORT`; the adapter verifies workspace identity and never assumes port 8814 belongs to the selected workspace.

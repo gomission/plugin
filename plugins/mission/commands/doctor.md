@@ -1,6 +1,6 @@
 ---
 description: "Diagnose Mission install, MCP config, and receipt trail"
-allowed-tools: ["mcp__gomission__mission_status", "Bash(npx -y @gomission/mcp verify)"]
+allowed-tools: ["mcp__gomission__mission_status", "Bash(npx -y @gomission/mcp@0.2.3 verify)"]
 ---
 
 # /mission doctor
@@ -10,7 +10,7 @@ Run diagnostics against the Mission MCP surface and surface concrete next action
 ## Steps
 
 1. Call `mcp__gomission__mission_status`. Note gate mode, version, action classes, and any `agent_instructions` returned.
-2. If the MCP server is not reachable at all, fall back to `npx -y @gomission/mcp verify` and report that output verbatim.
+2. If the MCP server is not reachable at all, fall back to `npx -y @gomission/mcp@0.2.3 verify` and report that output verbatim.
 3. Compare what you got against what the plugin expects:
    - Server reachable? Which endpoint (remote read-only vs local enforcement)?
    - Gate mode active?

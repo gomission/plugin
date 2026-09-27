@@ -1,8 +1,7 @@
 {
   "gomission": {
     "command": "npx",
-    "args": ["-y", "@gomission/mcp", "serve"]
+    "args": ["-y", "@gomission/mcp@0.2.3", "serve"]
   }
 }
-
 
