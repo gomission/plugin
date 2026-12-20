@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "${CLAUDE_PLUGIN_ROOT}/hooks/append-daily-log.sh",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/append-daily-log.sh\"",
             "timeout": 5000
           }
         ]

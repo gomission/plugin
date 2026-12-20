@@ -11,7 +11,7 @@ This plugin gives Claude Code a today/week/month execution surface backed by the
 /plugin install mission@gomission
 ```
 
-The plugin wires `gomission` to a local Mission MCP server via `npx -y @gomission/mcp@0.2.3 serve`. The exact version is pinned so a future npm release is not silently selected. This local stdio connection does not perform a hosted sign-in. Review package updates before changing the pin.
+The plugin wires `gomission` to a local Mission MCP server via `npx -y @gomission/mcp@0.3.0-beta.4 serve`. The exact version is pinned so a future npm release is not silently selected. This local stdio connection does not perform a hosted sign-in. Review package updates before changing the pin.
 
 Commands are **surface-agnostic** — they try the structured Mission tool first (`mission_today`, `mission_open_loops`, etc.) and fall back to `mission_ask` (natural-language proxy to the local Mission web instance) when the structured tool isn't exposed. Local serve exposes only `mission_ask` + the four gate tools; the hosted remote endpoint exposes the full structured surface. Either works.
 
@@ -25,7 +25,7 @@ If you also have other consequential MCP servers (Gmail, Slack, etc.), run:
 /mission:install --wrap
 ```
 
-This uses `@gomission/mcp install-claude --wrap` to intercept those MCPs at your user-config layer with an approval ceremony.
+This uses `npx -y @gomission/mcp@0.3.0-beta.4 install-claude --wrap` to intercept those MCPs at your user-config layer with an approval ceremony.
 
 **Optional: use the hosted remote MCP**
 
@@ -88,4 +88,4 @@ The bundled adapter records an advisory hold. A separate executor must validate 
 
 ## Chat availability
 
-MCP 0.2.3 keeps advisory holds and receipt tools available. Local chat forwarding is disabled pending a supported workspace-scoped desktop authentication handoff. Status probing requires an explicit absolute `MISSION_WORKSPACE` and explicit loopback `MISSION_LOCAL_URL` or `MISSION_LOCAL_PORT`; the adapter verifies workspace identity and never assumes port 8814 belongs to the selected workspace.
+MCP 0.3.0-beta.4 keeps advisory holds and receipt tools available. Local chat forwarding is disabled pending a supported workspace-scoped desktop authentication handoff. Status probing requires an explicit absolute `MISSION_WORKSPACE` and explicit loopback `MISSION_LOCAL_URL` or `MISSION_LOCAL_PORT`; the adapter verifies workspace identity and never assumes port 8814 belongs to the selected workspace.

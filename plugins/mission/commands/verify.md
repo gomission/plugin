@@ -1,16 +1,16 @@
 ---
 description: "Verify Mission's MCP boundary and Trust Graduation config"
-allowed-tools: ["Bash(npx -y @gomission/mcp@0.2.3 verify)"]
+allowed-tools: ["Bash(npx -y @gomission/mcp@0.3.0-beta.4 verify)"]
 ---
 
 # /mission verify
 
-Confirm the Mission boundary is installed correctly and the Trust Graduation gate is active.
+Check the separate Claude Desktop configuration. The plugin can work without a Desktop entry. A local advisory server cannot authorize execution.
 
 ## Execution
 
 ```!
-npx -y @gomission/mcp@0.2.3 verify
+npx -y @gomission/mcp@0.3.0-beta.4 verify
 ```
 
-Report the verification output verbatim. If the check fails, do not attempt to fix — tell the user to run `/mission:doctor` and share the doctor's output.
+Report only the mode and verification result. Omit secrets and private paths. Use `/mission:doctor` to check the active plugin separately.

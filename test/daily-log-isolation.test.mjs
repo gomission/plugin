@@ -92,8 +92,11 @@ test('no log is created for an explicit workspace without a tracker', () => fixt
 
 test('runtime and operational command examples use the same exact published package', () => {
   const config = JSON.parse(fs.readFileSync(path.join(plugin, '.mcp.json'), 'utf8'));
-  assert.deepEqual(config.gomission, { command: 'npx', args: ['-y', '@gomission/mcp@0.2.3', 'serve'] });
+  assert.deepEqual(config.gomission, { command: 'npx', args: ['-y', '@gomission/mcp@0.3.0-beta.4', 'serve'] });
   for (const file of ['README.md', 'commands/install.md', 'commands/verify.md', 'commands/doctor.md']) {
+    const commands = fs.readFileSync(path.join(plugin, file), 'utf8').match(/npx -y @gomission\/mcp[^\s"]*/g);
+    assert.ok(commands?.length, file);
+    for (const cmd of commands) assert.equal(cmd, 'npx -y ' + config.gomission.args[1], file);
     assert.doesNotMatch(fs.readFileSync(path.join(plugin, file), 'utf8'), /npx -y @gomission\/mcp(?:\s|["'`])/);
   }
 });
