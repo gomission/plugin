@@ -1,0 +1,11 @@
+{
+  "name": "gomission-action-review",
+  "displayName": "GoMission Action Review",
+  "version": "0.2.0-beta.6",
+  "description": "Preview a consequential action, spot changes since approval, and decide what evidence to check before retrying an interrupted request.",
+  "author": { "name": "GoMission", "email": "support@gomission.io" },
+  "homepage": "https://github.com/gomission/plugin",
+  "repository": "https://github.com/gomission/plugin",
+  "license": "MIT",
+  "keywords": ["review", "approvals", "recovery"]
+}
