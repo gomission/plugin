@@ -1,12 +1,12 @@
 ---
 description: "Escalate or reconfigure the Mission MCP boundary"
 argument-hint: "[--wrap|--local|--remote]"
-allowed-tools: ["Bash(npx -y @gomission/mcp@0.2.3 install-claude:*)"]
+allowed-tools: ["Bash(npx -y @gomission/mcp@0.3.0-beta.4 install-claude:*)"]
 ---
 
 # /mission install
 
-The plugin already ships a **local** Mission MCP server via `npx -y @gomission/mcp@0.2.3 serve` (declared in the plugin's `.mcp.json`). You have Mission tools available out of the box.
+The plugin already ships a **local** Mission MCP server via `npx -y @gomission/mcp@0.3.0-beta.4 serve` (declared in the plugin's `.mcp.json`). You have Mission tools available out of the box.
 
 `/mission install` writes an entry into your **user Claude config** — this is a separate layer that can add wrap-mode enforcement over your other MCP servers, or switch to a different mode. Three options:
 
@@ -19,7 +19,7 @@ No argument = auto-recommend based on your existing user config.
 ## Execution
 
 ```!
-npx -y @gomission/mcp@0.2.3 install-claude $ARGUMENTS
+npx -y @gomission/mcp@0.3.0-beta.4 install-claude $ARGUMENTS
 ```
 
 ## After install

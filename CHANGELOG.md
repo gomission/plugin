@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.0-beta.4
+
+- Use @gomission/mcp@0.3.0-beta.4 for local startup, installation and verification.
+- Stop at advisory review and reconcile missing receipts with provider history before retrying.
+
 ## 0.2.0-beta.2
 
 - Write session logs only to an explicitly selected existing workspace/file, with no personal-directory fallback.
