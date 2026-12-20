@@ -1,104 +1,23 @@
-# Anthropic marketplace submission
+# Preparing Mission for Anthropic’s directory
 
-Ready-to-use materials for submitting `mission` to `anthropics/claude-plugins-official`.
+The [previous GitHub submission](https://github.com/anthropics/claude-plugins-official/pull/4416#issuecomment-5055966309) closed automatically. Use the [developer portal](https://claude.ai/directory/manage) for submissions. The [GoMission marketplace](../.claude-plugin/marketplace.json) continues to distribute the full Claude Code plugin from `plugins/mission`.
 
-Do not submit until v0.1 has real install/receipt data — Mission's own trust-graduation philosophy applies to Mission itself.
+## Candidate
 
----
+Use `gomission/plugin`, folder `directory/mission`, with a reviewed branch or tag containing these files. Check for an earlier submission under either folder before starting a new one. Do not install both editions together. They share the Mission namespace but have separate local stores.
 
-## 1. Marketplace entry to add
+This directory edition packages an action review skill, three commands and a local Node server. It excludes package downloads, automatic logging, shell commands, desktop discovery, external actions and hosted integrations. It imports the protocol and binding helpers from the published @gomission/mcp 0.3.0-beta.4 archive as bundled source, with its Apache license. The entry point is adapted for a separate advisory store.
 
-Insert this object into the `plugins` array of `.claude-plugin/marketplace.json` in `anthropics/claude-plugins-official`, alphabetically by `name`. Bump the `ref` and `sha` when tagging future releases.
+## Reproduce
 
-```json
-{
-  "name": "mission",
-  "description": "Mission is the Trust Graduation gate for agentic work. Claude prepares real work; Mission decides what Claude is allowed to do by action class, evidence, approval, and receipt. Adds /mission today, /mission week, /mission month execution prompts, a mission-executor agent for dispatch, and the Mission MCP server (read-only remote by default; opt into local enforcement with /mission install).",
-  "author": {
-    "name": "Mission",
-    "email": "support@gomission.io"
-  },
-  "category": "productivity",
-  "source": {
-    "source": "git-subdir",
-    "url": "https://github.com/gomission/plugin.git",
-    "path": "plugins/mission",
-    "ref": "v0.1.3",
-    "sha": "658ec3552f2ccf519326acd12811dcb5fd4c2050"
-  },
-  "homepage": "https://claude.gomission.io/"
-}
+Run from the repository root in a clean environment with Node 20+ and Claude Code installed.
+
+```sh
+node --test test/*.test.mjs
+claude plugin validate ./directory/mission --profile directory --strict
+claude --plugin-dir "$PWD/directory/mission" mcp list
 ```
 
----
+Use the three examples in the [listing](../directory/mission/README.md). For a synthetic miss, look up `gm-00000000000000000000000000000000` in a fresh home. Expect an unknown outcome. Never retry an external action based on a miss.
 
-## 2. Submission steps
-
-```bash
-gh repo fork anthropics/claude-plugins-official --clone --remote
-cd claude-plugins-official
-git checkout -b add-mission-plugin
-
-# Edit .claude-plugin/marketplace.json — insert the JSON above into plugins[]
-
-git add .claude-plugin/marketplace.json
-git commit -m "Add mission plugin (v0.1.3)"
-git push -u origin add-mission-plugin
-gh pr create --title "Add mission plugin (v0.1.3)" --body "$(cat ../gomission-plugin/docs/anthropic-marketplace-submission.md | awk '/^## 3\. PR body/,/^## 4\./' | sed '1d;$d')"
-```
-
----
-
-## 3. PR body
-
-## Summary
-
-Adds the `mission` plugin to the marketplace.
-
-Mission is the Trust Graduation gate for agentic work. Claude prepares real work. Mission decides what Claude is allowed to do by action class, evidence, approval, and receipt.
-
-This plugin gives Claude Code users:
-
-- `/mission today`, `/mission week`, `/mission month` — AI-generated, human-readable execution prompts grounded in the user's actual task/goal state
-- `/mission run` — dispatch through the Trust Graduation ceremony (preview → approve → dispatch → receipt)
-- `/mission install`, `/mission verify`, `/mission doctor`, `/mission review` — operational commands wrapping `@gomission/mcp`
-- `mission-executor` agent — dispatch surface for both `/mission run` and mobile "run on desktop" custom prompts routed via the secure relay
-- Four skills backing prompt generation (`today-prompt`, `week-prompt`, `month-prompt`, `custom-run`)
-- Optional Stop hook that appends session-close entries to the user's Mission daily-log
-- Mission MCP server wired to the hosted read-only endpoint by default; users opt into local enforcement with `/mission install --local` or `--wrap`
-
-## Why productivity?
-
-The plugin's primary user surface is the today/week/month execution loop — it competes with task managers and daily planners, not with dev tools. The Trust Graduation gate underneath is what makes it safe to trust with real work.
-
-## Install path once merged
-
-```
-/plugin marketplace add anthropics/claude-plugins-official
-/plugin install mission
-```
-
-## Source
-
-- Repo: https://github.com/gomission/plugin
-- Tag: `v0.1.3` (commit `658ec35`)
-- Plugin subdir: `plugins/mission`
-- MCP package: https://www.npmjs.com/package/@gomission/mcp
-- Trust Graduation protocol: https://trustgraduation.org/
-
-## Test plan
-
-- [ ] `/plugin marketplace add anthropics/claude-plugins-official` picks up the new entry
-- [ ] `/plugin install mission` installs cleanly and registers the `gomission` MCP server
-- [ ] `/mission` command lists as available; `/mission doctor` returns a green result against the read-only remote
-- [ ] `/mission install --local` writes the local Mission MCP entry to user config and `/mission run` becomes available after restart
-- [ ] Uninstall path: `/plugin uninstall mission` removes the plugin and its MCP entry
-
----
-
-## 4. Notes for future maintainers
-
-- **Bump both `ref` and `sha`** on every release. `ref` is human-readable (`v0.2.0`), `sha` is verification.
-- **Category `productivity`** is deliberate — Mission's user-facing surface competes with planners. The MCP/security angle is under the surface. Do not recategorize to `security` unless the marketplace splits `productivity` further.
-- **Description length** is capped by marketplace convention around ~500 chars. The current draft is ~470. Keep any edits under the ceiling.
-- **Never submit an unreleased sha.** Use tagged commits only.
+Follow the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [submission guide](https://claude.com/docs/plugins/submit). Local checks do not cover listing conflicts, human review or portal policy checks. Revalidate after any code change.
