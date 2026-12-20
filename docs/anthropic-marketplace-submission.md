@@ -1,23 +1,18 @@
-# Preparing Mission for Anthropic’s directory
+# GoMission Action Review · directory candidate
 
-The [previous GitHub submission](https://github.com/anthropics/claude-plugins-official/pull/4416#issuecomment-5055966309) closed automatically. Use the [developer portal](https://claude.ai/directory/manage) for submissions. The [GoMission marketplace](../.claude-plugin/marketplace.json) continues to distribute the full Claude Code plugin from `plugins/mission`.
+Use [Claude’s developer portal](https://claude.ai/directory/manage) with repository `gomission/plugin` and folder `directory/gomission-action-review`. Select the reviewed branch or tag explicitly. Check for an existing submission before creating a new one. Validate again if the source changes. The [earlier catalog PR](https://github.com/anthropics/claude-plugins-official/pull/4416#issuecomment-5055966309) closed automatically.
 
-## Candidate
+This is a text-only review aid. The [full Mission plugin](../plugins/mission) remains available separately through GoMission’s marketplace. Its server, receipt storage and hooks are outside this directory package.
 
-Use `gomission/plugin`, folder `directory/mission`, with a reviewed branch or tag containing these files. Check for an earlier submission under either folder before starting a new one. Do not install both editions together. They share the Mission namespace but have separate local stores.
+## Checks
 
-This directory edition packages an action review skill, three commands and a local Node server. It excludes package downloads, automatic logging, shell commands, desktop discovery, external actions and hosted integrations. It imports the protocol and binding helpers from the published @gomission/mcp 0.3.0-beta.4 archive as bundled source, with its Apache license. The entry point is adapted for a separate advisory store.
-
-## Reproduce
-
-Run from the repository root in a clean environment with Node 20+ and Claude Code installed.
+From the repository root, run the following commands.
 
 ```sh
 node --test test/*.test.mjs
-claude plugin validate ./directory/mission --profile directory --strict
-claude --plugin-dir "$PWD/directory/mission" mcp list
+claude plugin validate directory/gomission-action-review --profile directory --strict
 ```
 
-Use the three examples in the [listing](../directory/mission/README.md). For a synthetic miss, look up `gm-00000000000000000000000000000000` in a fresh home. Expect an unknown outcome. Never retry an external action based on a miss.
+Confirm that only one skill and three commands load. Test the [examples](../directory/gomission-action-review/README.md) in a clean conversation with no other integrations. Review the proposed audience change, the lack of delivery evidence after a timeout and the response to an incomplete draft. No example should invoke a tool or initiate an action.
 
-Follow the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and [submission guide](https://claude.com/docs/plugins/submit). Local checks do not cover listing conflicts, human review or portal policy checks. Revalidate after any code change.
+The [portal checklist](https://claude.com/docs/plugins/pre-submission-checklist) includes additional organization and naming checks. Review listing, data handling and compliance separately before submission.
