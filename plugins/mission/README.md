@@ -70,7 +70,7 @@ Slash commands are namespaced under `mission:`. Type any of:
 
 ## Trust Graduation
 
-Nothing external happens without approval. Mission does not execute — it gates. The tool that performs the work (Gmail, Slack, publish, etc.) runs only after `mission_check_approval` returns `should_proceed = true`. Receipts are the truth. A run with no receipt is a failed run.
+The bundled adapter records an advisory hold. A separate executor must validate exact authority. If a receipt is missing, check provider history before considering a retry.
 
 ## Ground rules
 
